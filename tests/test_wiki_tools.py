@@ -172,3 +172,11 @@ def test_cli_end_to_end_json(tmp_path: Path, capsys) -> None:
     lint_out = json.loads(capsys.readouterr().out)
     assert lint_out["ok"] is False
     assert lint_out["result"]["issue_count"] == 1
+
+
+def test_formulation_match_requires_complete_named_token(tmp_path: Path) -> None:
+    articles = load_articles(_make_wiki(tmp_path), domain="Natural Healing")
+    hits = match_candidates(articles, title="A trial of nanoginger")
+    assert hits[0]["title"] == "Ginger"
+    assert "nanoformulation_in_title" in hits[0]["reasons"]
+    assert not match_candidates(articles, title="A trial of nanogingerol")
