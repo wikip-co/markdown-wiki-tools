@@ -159,6 +159,11 @@ def match_candidates(
             if norm_title and entity_re.search(norm_title):
                 score += 90
                 reasons.append("exact_entity_in_title")
+            elif len(art_title_norm) >= 5 and " " not in art_title_norm and "nano" + art_title_norm in title_tokens:
+                # A named nanoformulation can suggest its parent page without
+                # claiming that their preparations or effects are equivalent.
+                score += 60
+                reasons.append("nanoformulation_in_title")
             elif norm_text and entity_re.search(norm_text[:6000]):
                 score += 45
                 reasons.append("exact_entity_in_text")
