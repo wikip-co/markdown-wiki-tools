@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Discovered
+    Discovered --> Indexed : Parse file
+    Discovered --> Cached : Reuse record
+    Cached --> Ready : Load metadata
+    Indexed --> Ready : Build record
+    Ready --> Changed : File modified
+    Changed --> Indexed : Refresh
+    Ready --> Removed : File missing

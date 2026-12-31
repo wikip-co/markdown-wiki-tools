@@ -1,5 +1,7 @@
 # markdown-wiki-tools
 
+[Architecture, commands, modules and behavior diagrams](docs/diagrams/README.md)
+
 Standalone CLI and Python library for indexing, searching, entity matching, linting, auditing tags, and deduplicating citations across YAML-frontmatter Markdown wiki repositories.
 
 ## Features
