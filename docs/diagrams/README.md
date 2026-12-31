@@ -2,7 +2,7 @@
 
 Search operates on parsed Markdown. The optional SQLite cache reuses unchanged articles, while duplicate checks look at references.
 
-[Source entry point](../../src/markdown_wiki_tools/index.py) · [Research atlas](https://agent.wikip.co/research-controller-and-repository-atlas/) · Reviewed December 31, 2026
+[Source entry point](../../src/markdown_wiki_tools/index.py) · [Research atlas](https://wikip-co.github.io/wikip-research-project/architecture/) · Reviewed December 31, 2026
 
 [Architecture](#architecture) · [Flowchart](#flowchart) · [State machine](#state-machine) · [CLI architecture](#cli-architecture) · [Module map](#module-map) · [Checked statechart](#checked-statechart)
 
