@@ -70,6 +70,7 @@ def _iter_markdown_files(
     return files
 
 
+# @lat: [[lat.md/operation#Resolve a subject and citation]]
 def load_articles(
     repo_root: str | Path,
     *,
