@@ -4,10 +4,22 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+
+def _normalize_yaml_value(value: Any) -> Any:
+    """Convert YAML date/datetime scalars to ISO strings so cached and uncached metadata match."""
+    if isinstance(value, (date, datetime)):
+        return value.isoformat()
+    if isinstance(value, dict):
+        return {k: _normalize_yaml_value(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_normalize_yaml_value(item) for item in value]
+    return value
 
 
 def normalize_text(text: str) -> str:
@@ -24,10 +36,10 @@ def slugify(text: str) -> str:
 
 
 def split_markdown_document(text: str) -> tuple[str | None, str]:
-    normalized = text.replace("\r\n", "\n")
-    if not normalized.startswith("---\n"):
-        return None, normalized
+    normalized = text.lstrip("\ufeff").replace("\r\n", "\n")
     lines = normalized.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None, normalized
     end_index: int | None = None
     for idx, line in enumerate(lines[1:], start=1):
         if line.strip() == "---":
@@ -43,8 +55,12 @@ def parse_markdown_text(text: str) -> tuple[dict[str, Any], str, str | None]:
 
     Returns (metadata, body, frontmatter_error).
     """
-    fm_text, body = split_markdown_document(text)
+    normalized = text.lstrip("\ufeff").replace("\r\n", "\n")
+    lines = normalized.splitlines()
+    fm_text, body = split_markdown_document(normalized)
     if fm_text is None:
+        if lines and lines[0].strip() == "---":
+            return {}, body, "unclosed frontmatter"
         return {}, body, None
     try:
         parsed = yaml.safe_load(fm_text)
@@ -54,7 +70,7 @@ def parse_markdown_text(text: str) -> tuple[dict[str, Any], str, str | None]:
         return {}, body, None
     if not isinstance(parsed, dict):
         return {}, body, "frontmatter is not a YAML mapping"
-    return parsed, body, None
+    return _normalize_yaml_value(parsed), body, None
 
 
 def parse_markdown_file(path: str | Path) -> tuple[dict[str, Any], str, str | None]:

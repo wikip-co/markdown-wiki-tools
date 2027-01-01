@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import sqlite3
 from pathlib import Path
 
 from .frontmatter import coerce_tags, parse_markdown_file
 from .models import ArticleRecord
+
+CACHE_SCHEMA_VERSION = 2
 
 DEFAULT_SKIP_DIRS: frozenset[str] = frozenset(
     {
@@ -91,8 +94,12 @@ def load_articles(
     cache_path = Path(cache_db).expanduser().resolve()
     cache_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with sqlite3.connect(str(cache_path), timeout=30.0) as conn:
+    with contextlib.closing(sqlite3.connect(str(cache_path), timeout=30.0)) as conn, conn:
         conn.execute("PRAGMA journal_mode=WAL")
+        current_version = conn.execute("PRAGMA user_version").fetchone()[0]
+        if current_version != CACHE_SCHEMA_VERSION:
+            conn.execute("DROP TABLE IF EXISTS article_cache")
+            conn.execute(f"PRAGMA user_version = {CACHE_SCHEMA_VERSION}")
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS article_cache (
