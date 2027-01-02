@@ -1,0 +1,61 @@
+# Proposed content pull-request check.
+# Copy this file to content/.github/workflows/markdown-lint.yml only when a
+# content-repository change is explicitly authorized. Running it does not edit
+# encyclopedia articles. The current Natural Healing tree already has legacy
+# lint findings, so this check fails a pull request only when a changed
+# Markdown file introduces an invalid title, broken frontmatter, or an
+# undefined footnote. Pre-existing unused footnotes stay reported, not blocking.
+name: Markdown lint
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: wikip-co/markdown-wiki-tools
+          ref: 909f94dab3aab6614e296804b8975059a757809a
+          path: .tools/markdown-wiki-tools
+      - uses: astral-sh/setup-uv@v6
+      - name: Install markdown-wiki-tools
+        working-directory: .tools/markdown-wiki-tools
+        run: uv sync --frozen
+      - name: Lint without writing articles
+        working-directory: .tools/markdown-wiki-tools
+        run: |
+          uv run markdown-wiki-tools \
+            --repo "$GITHUB_WORKSPACE" \
+            --domain "Natural Healing" \
+            --cache "${RUNNER_TEMP}/wiki-lint.sqlite" \
+            --compact lint --no-require-tags > "${RUNNER_TEMP}/lint.json"
+          python3 - << 'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          report = json.loads(Path(os.environ["RUNNER_TEMP"], "lint.json").read_text())
+          by_path = {row["path"]: row["issues"] for row in report["result"]["files"]}
+          base = os.environ.get("GITHUB_BASE_REF") or "main"
+          changed = subprocess.check_output(
+              ["git", "-C", os.environ["GITHUB_WORKSPACE"], "diff", "--name-only", f"origin/{base}...HEAD"],
+              text=True,
+          ).splitlines()
+          blocking = []
+          for path in changed:
+              if not path.endswith(".md"):
+                  continue
+              for issue in by_path.get(path, []):
+                  if issue.startswith(("undefined_footnotes", "invalid_frontmatter", "missing_or_invalid_title")):
+                      blocking.append(f"{path}: {issue}")
+          print(f"scanned={report['result']['scanned_files']} legacy_issue_count={report['result']['issue_count']} blocking={len(blocking)}")
+          if blocking:
+              print("\n".join(blocking))
+              sys.exit(1)
+          PY
