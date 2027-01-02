@@ -31,55 +31,55 @@
       "id": "n0",
       "label": "Repository root",
       "icon": "digitalocean.storage.Folder",
-      "description": "Find the content tree"
+      "description": "Read-only content tree"
     },
     {
       "id": "n1",
       "label": "Optional domain",
       "icon": "custom.workflow.Collectors",
-      "description": "Limit the scan"
+      "description": "Scope directory scan"
     },
     {
       "id": "n2",
       "label": "Markdown scan",
       "icon": "programming.flowchart.MultipleDocuments",
-      "description": "Read article sources"
+      "description": "Discover article files"
     },
     {
       "id": "n3",
       "label": "Front matter",
       "icon": "azure.general.Tag",
-      "description": "Parse page metadata"
+      "description": "BOM, unclosed & ISO dates"
     },
     {
       "id": "n4",
       "label": "Article records",
       "icon": "custom.workflow.Json",
-      "description": "Structure article fields"
+      "description": "Normalized metadata & body"
     },
     {
       "id": "n5",
-      "label": "SQLite cache",
+      "label": "SQLite cache v2",
       "icon": "programming.flowchart.Database",
-      "description": "Reuse indexed records"
+      "description": "WAL, closing & auto-migrate"
     },
     {
       "id": "n6",
       "label": "Search and match",
       "icon": "azure.general.Search",
-      "description": "Rank candidate pages"
+      "description": "Rank pages & parents"
     },
     {
       "id": "n7",
-      "label": "Lint and tags",
+      "label": "Lint, tags & PR gate",
       "icon": "azure.general.GlobeSuccess",
-      "description": "Inspect consistency"
+      "description": "Fenced-code skip & CI check"
     },
     {
       "id": "n8",
       "label": "Reference lookup",
       "icon": "azure.general.Search",
-      "description": "Find existing citations"
+      "description": "Balanced URLs, bare DOI/PMID"
     }
   ],
   "edges": [

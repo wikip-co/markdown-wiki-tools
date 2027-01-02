@@ -1,22 +1,25 @@
 flowchart TB
     n0(["Enumerate Markdown files"])
-    n1{"Valid cached metadata?"}
-    n2(["Parse file and front matter"])
+    n1{"SQLite cache v2 & stat match?"}
+    n2(["Parse BOM, frontmatter & ISO dates"])
     n3["Reuse cached record"]
     n4["Collect article records"]
-    n5["Select command"]
-    n6(["Emit search results"])
-    n7(["Emit audit results"])
+    n5["Dispatch command"]
+    n6(["Emit search or page match"])
+    n7(["Emit canonical DOI/PMID/URL match"])
+    n8(["Emit lint / PR gate / tag report"])
     n0 --> n1
-    n1 -->|No| n2
+    n1 -->|No or schema upgrade| n2
     n1 -->|Yes| n3
     n2 --> n4
     n3 --> n4
     n4 --> n5
-    n5 -->|Search| n6
-    n5 -->|Audit| n7
+    n5 -->|search / match| n6
+    n5 -->|check-ref| n7
+    n5 -->|lint / tags| n8
     classDef pass fill:#d5f6e6,stroke:#17835e,color:#104f42
     classDef issue fill:#ffe7d8,stroke:#c95628,color:#81330a
     classDef check fill:#e4efff,stroke:#476fba,color:#103568
     class n1 check
     class n6 pass
+    class n7 pass

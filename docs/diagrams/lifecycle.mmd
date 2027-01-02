@@ -1,9 +1,9 @@
 stateDiagram-v2
     [*] --> Discovered
-    Discovered --> Indexed : Parse file
-    Discovered --> Cached : Reuse record
+    Discovered --> Indexed : Parse file (BOM & ISO)
+    Discovered --> Cached : Schema v2 & stat match
     Cached --> Ready : Load metadata
     Indexed --> Ready : Build record
-    Ready --> Changed : File modified
-    Changed --> Indexed : Refresh
+    Ready --> Changed : File modified or schema bump
+    Changed --> Indexed : Refresh cache
     Ready --> Removed : File missing

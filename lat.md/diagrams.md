@@ -1,39 +1,41 @@
 # markdown-wiki-tools diagrams
 
-Follow [[operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/markdown-wiki-tools/tree/main/docs/diagrams) includes the source models and verification notes.
+Visual maps of the indexing, reference lookup, linting, and cache paths alongside [[operation|the operating guide]].
+
+The [editable gallery](https://github.com/wikip-co/markdown-wiki-tools/tree/main/docs/diagrams) holds the source specs, Mermaid files, and TLA+ cache verification report.
 
 ## Architecture
 
-Identify the inputs, local processing and external dependencies.
+Inputs, BOM-safe frontmatter parsing, schema v2 SQLite cache, search/reference checks, and PR lint gate.
 
 ![markdown-wiki-tools Architecture](../docs/diagrams/architecture.png)
 
 ## Flow and failure paths
 
-Follow a successful operation and its early exits.
+Step-by-step cache validation, parse path, and command dispatch.
 
 ![markdown-wiki-tools Flow and failure paths](../docs/diagrams/flow.png)
 
 ## Module dependencies
 
-Locate the code responsible for each handoff.
+Python package dependencies from the CLI to parsers, models, and analyzers.
 
 ![markdown-wiki-tools Module dependencies](../docs/diagrams/modules.png)
 
 ## Command entry points
 
-Match the command or control to its implementation.
+CLI subcommands and their structured JSON outputs.
 
 ![markdown-wiki-tools Command entry points](../docs/diagrams/cli.png)
 
 ## State machine
 
-Check when the operation can finish or require intervention.
+Lifecycle of a Markdown file in the index and cache.
 
 ![markdown-wiki-tools State machine](../docs/diagrams/lifecycle.png)
 
 ## Checked statechart
 
-Inspect the modeled transitions alongside the bounded verification report.
+Bounded TLA+ model checking when a cached article record can be reused.
 
 ![markdown-wiki-tools Checked statechart](../docs/diagrams/statechart.png)

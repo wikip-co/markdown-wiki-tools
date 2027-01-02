@@ -31,49 +31,49 @@
       "id": "n0",
       "label": "cli.py",
       "icon": "programming.language.Python",
-      "description": "Dispatch commands"
+      "description": "Dispatch CLI subcommands"
     },
     {
       "id": "n1",
       "label": "index.py",
       "icon": "programming.flowchart.Database",
-      "description": "Build article records"
+      "description": "Build records & SQLite v2"
     },
     {
       "id": "n2",
       "label": "search.py",
       "icon": "azure.general.Search",
-      "description": "Rank matches"
+      "description": "Rank pages & parents"
     },
     {
       "id": "n3",
       "label": "refs.py",
       "icon": "programming.flowchart.Document",
-      "description": "Compare references"
+      "description": "Canonical DOI/PMID/URL"
     },
     {
       "id": "n4",
       "label": "tags.py",
       "icon": "azure.general.Tag",
-      "description": "Audit taxonomy"
+      "description": "Audit taxonomy variants"
     },
     {
       "id": "n5",
       "label": "lint.py",
       "icon": "azure.general.GlobeSuccess",
-      "description": "Detect page issues"
+      "description": "Fenced-code-safe checks"
     },
     {
       "id": "n6",
       "label": "frontmatter.py",
       "icon": "programming.flowchart.Document",
-      "description": "Parse metadata"
+      "description": "BOM, unclosed & ISO dates"
     },
     {
       "id": "n7",
       "label": "models.py",
       "icon": "custom.workflow.Json",
-      "description": "Represent article data"
+      "description": "Typed article & ref models"
     }
   ],
   "edges": [
